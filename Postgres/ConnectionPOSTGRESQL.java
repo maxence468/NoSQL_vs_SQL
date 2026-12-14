@@ -11,7 +11,7 @@ public class ConnectionPOSTGRESQL {
     private static final String user = "tp18user";
     private static final String password = "tp18user";
 
-    public static void connecter() {
+    public static void selectTout() {
         try {
             // 1. Charger le driver
             Class.forName("org.postgresql.Driver");
@@ -38,12 +38,12 @@ public class ConnectionPOSTGRESQL {
         }
     }
 
-    public static void inserer(String nom, String email, String ville) {
+    public static void inserer(String requete) {
         try {
             Class.forName("org.postgresql.Driver");
             Connection conn = DriverManager.getConnection(url, user, password);
             Statement stmt = conn.createStatement();
-            int result = stmt.executeUpdate("insert into clients (nom, email, ville) VALUES ('"+nom+"', '"+email+"', '"+ville+"')");
+            int result = stmt.executeUpdate(requete);
             if (result > 0) {
                 System.out.println("insert fait");
             }

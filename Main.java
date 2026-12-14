@@ -6,22 +6,33 @@ public class Main {
     public static String genererChaine(int taille) {
         String liste = "azertyuiopqsdfghjklmwxcvbn";
         Random r = new Random();
-        String result = "";
+        StringBuilder result = new StringBuilder();
         for (int i = 0; i < taille; i++) {
             int indice = r.nextInt(liste.length());
             char lettre = liste.charAt(indice);
-            result += lettre;
+            result.append(lettre);
         }
-        return result;
+        return result.toString();
     }
 
     public static void main(String[] args) {
-        int nombreDeLigne = 1;
+        int nombreDeLigne = 3;
         int tailleChaineCaractere = 30;
 
+        StringBuilder requetePosgres = new StringBuilder("insert into clients (nom, email, ville) VALUES");
+
         for (int i = 0; i < nombreDeLigne; i++) {
-            ConnectionPOSTGRESQL.inserer(genererChaine(tailleChaineCaractere), genererChaine(tailleChaineCaractere), genererChaine(tailleChaineCaractere));
+            String nom = genererChaine(tailleChaineCaractere);
+            String email = genererChaine(tailleChaineCaractere);
+            String ville = genererChaine(tailleChaineCaractere);
+
+            requetePosgres.append("('" + nom +"', '"+ email + "', '"+ ville + "')");
+            if(i != nombreDeLigne - 1 ){
+                requetePosgres.append(",");
+            }
         }
-        ConnectionPOSTGRESQL.connecter();
+        ConnectionPOSTGRESQL.inserer(requetePosgres.toString());
+
+        ConnectionPOSTGRESQL.selectTout();
     }
 }
