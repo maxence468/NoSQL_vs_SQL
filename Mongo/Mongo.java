@@ -22,7 +22,7 @@ public class Mongo {
             database.runCommand(new Document("ping", 1));
             System.out.println("Connexion MongoDB réussie !");
 
-            MongoCollection<Document> collection = database.getCollection("Clients");
+            MongoCollection<Document> collection = database.getCollection("Client");
             System.out.println("Nombre de documents : " + collection.countDocuments());
 
             //FindIterable<Document> clients = collection.find();
@@ -40,12 +40,21 @@ public class Mongo {
                 System.out.println(client.toJson());
             }
 
-            for (Document client : clients) {
+            /*for (Document client : clients) {
                 System.out.println(
                     client.getString("prenom") + " " +
                     client.getString("nom") + " - " +
                     client.getString("ville")
                 );
+            }*/
+
+            MongoCollection<Document> collection2 = database.getCollection("Commande"); 
+            System.out.println("Nombre de documents : " + collection2.countDocuments());
+
+            List<Document> commandes = collection2.find().into(new ArrayList<>());
+            
+            for (Document commande : commandes) {
+                System.out.println(commande.toJson());
             }
         } catch (Exception e) {
             e.printStackTrace();
