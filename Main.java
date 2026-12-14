@@ -1,4 +1,10 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+
+import org.bson.Document;
+
+import Mongo.Mongo;
 import postgres.ConnectionPOSTGRESQL;
 
 public class Main {
@@ -20,6 +26,7 @@ public class Main {
         int tailleChaineCaractere = 30;
 
         StringBuilder requetePosgres = new StringBuilder("insert into clients (nom, email, ville) VALUES");
+        List<Document> nouveauxClients = new ArrayList<>();
 
         for (int i = 0; i < nombreDeLigne; i++) {
             String nom = genererChaine(tailleChaineCaractere);
@@ -30,10 +37,14 @@ public class Main {
             if(i != nombreDeLigne - 1 ){
                 requetePosgres.append(",");
             }
+
+            nouveauxClients.add(new Document("nom", nom).append("age", email).append("ville", ville));
         }
         ConnectionPOSTGRESQL.inserer(requetePosgres.toString());
 
         ConnectionPOSTGRESQL.selectTout();
+
+        Mongo.insertManyMongo(nouveauxClients);
     }
 
     
