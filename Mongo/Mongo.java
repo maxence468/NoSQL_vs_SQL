@@ -8,7 +8,7 @@ import org.bson.Document;
 
 public class Mongo {
     public static void main(String[] args) {
-        String uri = "mongodb://localhost:27017";
+        String uri = "mongodb://localhost:30001";
 
         try (MongoClient mongoClient = MongoClients.create(uri)) {
             MongoDatabase database = mongoClient.getDatabase("ma_base");

@@ -20,7 +20,6 @@ public class ConnectionPOSTGRESQL {
 
             // 3. Créer le statement et exécuter la requête
             Statement stmt = conn.createStatement();
-
             ResultSet rs = stmt.executeQuery("SELECT * FROM clients");
 
             // 4. Traiter les résultats
@@ -37,4 +36,4 @@ public class ConnectionPOSTGRESQL {
             e.printStackTrace();
         }
     }
-}
+}   
