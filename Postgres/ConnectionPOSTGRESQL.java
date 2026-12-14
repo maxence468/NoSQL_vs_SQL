@@ -1,11 +1,12 @@
-package Postgres;
+package postgres;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class ConnectionPOSTGRESQL {
-    public static void main(String[] args) {
+    public static void connecter() {
         String url = "jdbc:postgresql://localhost:5432/tp18";
         String user = "tp18user";
         String password = "tp18user";
