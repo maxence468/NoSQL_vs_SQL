@@ -10,7 +10,7 @@ public class Comparateur {
         double tmpMongo = tempsMongo /1_000_000;
 
         long debutPostgres = System.nanoTime();
-        ConnectionPOSTGRESQL.connecter();
+        ConnectionPOSTGRESQL.selectTout();
         long tempsPostgres = System.nanoTime() - debutPostgres;
         double tmpPostgres = tempsPostgres /1_000_000;
 
