@@ -45,6 +45,8 @@ public class Main {
         ConnectionPOSTGRESQL.selectTout();
 
         Mongo.insertManyMongo(nouveauxClients);
+
+        Mongo.main(args);
     }
 
     
