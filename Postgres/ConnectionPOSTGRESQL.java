@@ -6,11 +6,12 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 public class ConnectionPOSTGRESQL {
-    public static void connecter() {
-        String url = "jdbc:postgresql://localhost:5432/tp18";
-        String user = "tp18user";
-        String password = "tp18user";
 
+    private static final String url = "jdbc:postgresql://localhost:5432/tp18";
+    private static final String user = "tp18user";
+    private static final String password = "tp18user";
+
+    public static void connecter() {
         try {
             // 1. Charger le driver
             Class.forName("org.postgresql.Driver");
@@ -36,4 +37,22 @@ public class ConnectionPOSTGRESQL {
             e.printStackTrace();
         }
     }
-}   
+
+    public static void inserer(String nom, String email, String ville) {
+        try {
+            Class.forName("org.postgresql.Driver");
+            Connection conn = DriverManager.getConnection(url, user, password);
+            Statement stmt = conn.createStatement();
+            int result = stmt.executeUpdate("insert into clients (nom, email, ville) VALUES ('"+nom+"', '"+email+"', '"+ville+"')");
+            if (result > 0) {
+                System.out.println("insert fait");
+            }
+
+            stmt.close();
+            conn.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
