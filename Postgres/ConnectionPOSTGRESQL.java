@@ -4,12 +4,14 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class ConnectionPOSTGRESQL {
+    private static final Dotenv env = Dotenv.load(); 
 
-    private static final String url = "jdbc:postgresql://localhost:5432/tp18";
-    private static final String user = "tp18user";
-    private static final String password = "tp18user";
+    private static final String url = env.get("DB_URL");
+    private static final String user = env.get("DB_USER");
+    private static final String password = env.get("DB_PASSWORD");
 
     public static void selectTout() {
         try {
