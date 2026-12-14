@@ -1,10 +1,14 @@
 package Mongo;
 
-import com.mongodb.client.FindIterable;
+//import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import org.bson.Document;
 
 public class Mongo {
@@ -21,8 +25,16 @@ public class Mongo {
             MongoCollection<Document> collection = database.getCollection("Clients");
             System.out.println("Nombre de documents : " + collection.countDocuments());
 
-            FindIterable<Document> clients = collection.find();
+            //FindIterable<Document> clients = collection.find();
+            long debut = System.nanoTime();
 
+            List<Document> clients = collection.find().into(new ArrayList<>());
+
+            long duree = System.nanoTime() - debut;
+            double dureeS = duree / 1_000_000;
+
+
+            System.out.println("Temps du find MongoDB : " + dureeS + " ms");
             
             for (Document client : clients) {
                 System.out.println(client.toJson());
