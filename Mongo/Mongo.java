@@ -1,5 +1,6 @@
 package Mongo;
 
+import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
@@ -11,7 +12,7 @@ public class Mongo {
         String uri = "mongodb://localhost:30001";
 
         try (MongoClient mongoClient = MongoClients.create(uri)) {
-            MongoDatabase database = mongoClient.getDatabase("ma_base");
+            MongoDatabase database = mongoClient.getDatabase("test");
 
             
             database.runCommand(new Document("ping", 1));
@@ -19,6 +20,21 @@ public class Mongo {
 
             MongoCollection<Document> collection = database.getCollection("Clients");
             System.out.println("Nombre de documents : " + collection.countDocuments());
+
+            FindIterable<Document> clients = collection.find();
+
+            
+            for (Document client : clients) {
+                System.out.println(client.toJson());
+            }
+
+            for (Document client : clients) {
+                System.out.println(
+                    client.getString("prenom") + " " +
+                    client.getString("nom") + " - " +
+                    client.getString("ville")
+                );
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }
