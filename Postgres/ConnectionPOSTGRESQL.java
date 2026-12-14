@@ -4,14 +4,16 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class ConnectionPOSTGRESQL {
+    private static final Dotenv env = Dotenv.load(); 
 
-    private static final String url = "jdbc:postgresql://localhost:5432/tp18";
-    private static final String user = "tp18user";
-    private static final String password = "tp18user";
+    private static final String url = env.get("DB_URL");
+    private static final String user = env.get("DB_USER");
+    private static final String password = env.get("DB_PASSWORD");
 
-    public static void connecter() {
+    public static void selectTout() {
         try {
             // 1. Charger le driver
             Class.forName("org.postgresql.Driver");
@@ -38,12 +40,12 @@ public class ConnectionPOSTGRESQL {
         }
     }
 
-    public static void inserer(String nom, String email, String ville) {
+    public static void inserer(String requete) {
         try {
             Class.forName("org.postgresql.Driver");
             Connection conn = DriverManager.getConnection(url, user, password);
             Statement stmt = conn.createStatement();
-            int result = stmt.executeUpdate("insert into clients (nom, email, ville) VALUES ('"+nom+"', '"+email+"', '"+ville+"')");
+            int result = stmt.executeUpdate(requete);
             if (result > 0) {
                 System.out.println("insert fait");
             }
